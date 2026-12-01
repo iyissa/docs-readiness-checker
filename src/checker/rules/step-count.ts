@@ -35,7 +35,7 @@ export const stepCount: Rule = {
   title: "Steps are counted and kept together",
   flags:
     "A numbered list of 3 or more steps with no step count before it, a count that doesn't match, or a list split in two.",
-  why: "If chunking cuts the list, the stated count shows that steps are missing.",
+  why: "A stated count shows when chunking has cut steps from a list, and a list kept under one heading is more likely to stay in one chunk.",
   fix: 'Add "There are N steps" before the list.',
   check(outline) {
     const findings: Finding[] = [];

@@ -1,24 +1,11 @@
-# Screenshot Perfect
+# Docs Readiness Checker
 
-Implement exactly the screenshot and nothing else
+Checks Markdown documentation for structure problems that break when AI systems search or read it. It runs in the browser, and nothing you paste is stored.
 
-This project was built with [Lovable](https://lovable.dev).
+The full README is being written. In the meantime:
 
-## Build with Lovable
+- [RULES.md](RULES.md): the six rules, what each one flags and why
+- [BUILD-LOG.md](BUILD-LOG.md): how the checker was planned and built, including how AI was used
+- [test-pages/](test-pages/): six test pages and the findings each one should produce
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/974448fc-a770-4f90-949b-68a13d0ac1b2).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+Built with [Lovable](https://lovable.dev).

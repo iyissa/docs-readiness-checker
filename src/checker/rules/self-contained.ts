@@ -28,7 +28,7 @@ export const selfContained: Rule = {
   title: "Sections don't point outside themselves",
   flags:
     '"the above", "as mentioned", "previous section"; "see below" with nothing after it; a section that opens with "This", "That", "These" or "It".',
-  why: 'The chunk may not include what "this" refers to.',
+  why: "A chunk is read without the text around it, so it may not include what these words point to.",
   fix: "Name the thing directly instead of pointing to it.",
   check(outline) {
     const findings: Finding[] = [];
