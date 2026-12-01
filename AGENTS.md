@@ -28,3 +28,13 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Docs Readiness Checker: architecture rules
+
+- The checker runs only in the browser: no server functions, API routes, AI calls, database, or browser storage. Why: results must be reproducible and nothing may be stored.
+- `src/checker/readers/markdown.ts` is the only file that imports the Markdown parser (mdast-util-from-markdown plus frontmatter, GFM and MDX extensions). Why: other formats get their own reader without touching rules.
+- Never edit or strip source text before parsing; take lines from parser positions. Why: line numbers must match the original file, front matter included.
+- Rules read only the outline types in `src/checker/outline.ts`, one rule per module in `src/checker/rules/`, registered in `rules/index.ts`. Why: each rule must be switchable and format-independent.
+- Inline code and code block contents never enter the outline. Why: no rule may read them.
+- Output must be deterministic: fixed rule order, findings sorted by line then rule, no dates or random values in the JSON export.
+- `test-pages/` holds the user's acceptance pages; `src/test/test-pages.test.ts` asserts their exact findings. Run `bunx vitest run` after any rule or reader change.
