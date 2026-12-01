@@ -2,6 +2,8 @@
 
 Checks Markdown documentation for structure problems that break when AI systems search or read it. It runs in the browser, and nothing you paste is stored.
 
+**Try it:** [screenshot-to-interface-775.lovable.app](https://screenshot-to-interface-775.lovable.app)
+
 The full README is being written. In the meantime:
 
 - [RULES.md](RULES.md): the six rules, what each one flags and why
