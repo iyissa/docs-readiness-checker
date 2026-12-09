@@ -70,3 +70,45 @@ A record of how this checker was planned and built, including where AI helped an
 - Rule 1's line only explained step counts. It now covers split lists too.
 
 The 26 automated tests still passed after both changes.
+
+## Field test: a real docs page
+
+*Drafted with Claude from my run and my review. Edited by me.*
+
+**Why I ran it.** The six test pages prove the rules do what the spec says. They can't tell me whether the spec covers what actually goes wrong in real docs. So I ran a page I wrote before the checker existed: the Static Module page from my [nbaapi_docs](https://github.com/iyissa/nbaapi_docs) project. Then I reviewed the same page by hand and compared the two.
+
+**Result: 2 of 12 issues caught, no false alarms on this page.**
+
+The checker flagged:
+1. The H1 "Introduction". Once the front matter is stripped, it's the only title the page has, and it says nothing about what the page covers.
+2. A fenced code block with no language label. An agent can't tell if it's a command, a config file or a sample.
+
+Both are real problems. I'd rather the checker miss things than flag good writing, because a checker that cries wolf gets switched off. So the 2 findings tell me the rules are precise. They don't tell me the rules have good coverage.
+
+**The 10 it missed, grouped by why**
+
+Fixable with a wider word list:
+- `## Example` is as generic as "Overview", but it isn't on the list.
+
+Fixable with a check on the outline or the raw text:
+- `## Example` has no text of its own, only subheadings.
+- Two output lines are wrapped in triple backticks on a single line. CommonMark reads that as an inline code span, not a code block, so rule 5 never sees them.
+- `!!! success RESULT` is Retype admonition syntax. Other renderers and agents read it as plain text. Any line starting with `!!!` can be flagged.
+
+Fixable with phrase matching, but risky:
+- "All endpoints in **this package**" never names `nba_api`. Rule 2 only checks four fixed phrases and the pronoun a section opens with. Mid-sentence pointers could be added, but they may flag good sentences. That's why I dropped "conditions keep their outcomes".
+
+Needs a model that understands the page:
+- Each topic is split from its example. Finding a player ID is at lines 8–25, and its example is at lines 84–96. A chunk that answers "how do I get a player ID?" only gets half the answer.
+- A list of methods like `.get_response()` has nothing in front of them, so a block labelled `python` won't run.
+- The output looks like JSON, but it's a Python value (single quotes, `True`). An agent that parses it as JSON fails.
+- `find_players_by_full_name('')` uses an empty placeholder, which matches every player.
+- The page's real topic, "Static Module", only appears in the front matter.
+
+**What I learned.** Half the misses can be caught with patterns, and half can't. The fast, precise rules should stay as the first pass. The structural problems need a second pass from a model that reads the page. That's the plan for v2.
+
+**v1.1 plan**
+1. Add "Example", "Examples" and "Usage" to the generic-heading list.
+2. Add checks for empty sections, one-line triple-backtick spans and `!!!` lines. Keep each one only if `06-near-misses.md` still passes with no findings.
+3. Prototype mid-sentence pointer phrases under the same test.
+4. Fix the Static Module page and run it again for the before and after.
